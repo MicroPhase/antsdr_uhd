@@ -5,6 +5,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 
+#ifdef _WIN32
+#include <winsock2.h>
+#endif
+
 #include "libusb1_base.hpp"
 #include <uhd/config.hpp>
 #include <uhd/exception.hpp>

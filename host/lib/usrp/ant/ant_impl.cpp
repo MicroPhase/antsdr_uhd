@@ -46,8 +46,6 @@
 
 #include "uhd/transport/if_addrs.hpp"
 #include "uhd/utils/byteswap.hpp"
-#include <arpa/inet.h>
-/* if windows #include<Winsock2.h> */
 #include "uhd/transport/udp_zero_copy.hpp"
 #include <boost/asio/ip/address_v4.hpp>
 
@@ -336,10 +334,10 @@ static device_addrs_t ant_find(const device_addr_t& hint)
     while (true) {
         size_t len = udp_transport->recv(boost::asio::buffer(microphase_ant_ctrl_data_in_mem));
         if (len > offsetof(microphase_ant_ctrl_data_t, serial)
-            and ntohl(ctrl_data_in->id) == MICROPHASE_CTRL_ID_WAZZUP_DUDE
-            and ntohl(ctrl_data_in->check) == MICROPHASE_CHECK
-            and ntohl(ctrl_data_in->serial) == MICROPHASE_SERIAL_DUDE
-            and ntohl(ctrl_data_in->auth) == MICROPHASE_AUTHOR_DUDE) {
+            and uhd::ntohx<uint32_t>(ctrl_data_in->id) == MICROPHASE_CTRL_ID_WAZZUP_DUDE
+            and uhd::ntohx<uint32_t>(ctrl_data_in->check) == MICROPHASE_CHECK
+            and uhd::ntohx<uint32_t>(ctrl_data_in->serial) == MICROPHASE_SERIAL_DUDE
+            and uhd::ntohx<uint32_t>(ctrl_data_in->auth) == MICROPHASE_AUTHOR_DUDE) {
             // The first discovery response already contains the board serial
             // and model.  Do not send another discovery packet here: every
             // ANTSDR will answer it again, which used to keep this receive
