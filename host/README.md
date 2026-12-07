@@ -10,6 +10,11 @@ profile. This keeps the RX gain, ATR, FE swap, antenna mapping, and related
 AD9361 control behavior aligned with the corresponding B-series device. These
 boards still require hardware validation with the target FPGA image.
 
+### Windows x64
+
+See [Build and package AntSDR UHD on Windows](docs/antsdr_windows_build.md)
+for prerequisites, build commands, and device-specific FPGA images.
+
 ### Recommended build for AntSDR and USRP B-series
 
 Run the following commands from the `host` directory. Use a new build directory

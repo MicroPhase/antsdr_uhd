@@ -32,7 +32,11 @@ Unicode true
 ;General
 
   ;Name and file
+!if "@CPACK_ANTSDR_WINDOWS_INSTALLER@" == "ON"
+  Name "@CPACK_PACKAGE_NAME@ @CPACK_PACKAGE_VERSION@"
+!else
   Name "USRP Hardware Driver @CPACK_PACKAGE_VERSION@"
+!endif
   OutFile "@CPACK_TOPLEVEL_DIRECTORY@/@CPACK_OUTPUT_FILE_NAME@"
 
   ;Set compression
@@ -41,6 +45,9 @@ Unicode true
   ; Win10 and Win11 shared the same supportedOS
   ; (see https://learn.microsoft.com/en-us/windows/win32/sbscs/application-manifests for reference)
   ManifestSupportedOS "Win10"
+!if "@CPACK_ANTSDR_WINDOWS_INSTALLER@" == "ON"
+  RequestExecutionLevel admin
+!endif
 
 @CPACK_NSIS_DEFINES@   
 
@@ -750,10 +757,16 @@ Section "-Core installation"
       DetailPrint "Disabling Windows 64-bit file system redirection"
     ${EndIf}
     SetOutPath $usbdriver_path
+!if "@CPACK_ANTSDR_WINDOWS_INSTALLER@" == "ON"
+    nsExec::ExecToLog '"$SYSDIR\PnPutil.exe" /add-driver "$usbdriver_path\erllc_uhd*.inf" /install'
+    Pop $0
+    DetailPrint "PnPUtil exit code: $0"
+!else
 #    nsExec::ExecToLog '"$SYSDIR\PnPutil.exe" /a "$usbdriver_path\erllc_uhd*.inf"'
 #    IntFmt $2 "0x%08X" $0
     ExecShellWait '' '"$SYSDIR\PnPutil.exe"' '/a "$usbdriver_path\erllc_uhd*.inf"' SW_HIDE
     IntFmt $2 "0x%08X" $0
+!endif
     ${If} ${RunningX64}
       ${EnableX64FSRedirection}
       DetailPrint "Re-enabling Windows 64-bit file system redirection"
