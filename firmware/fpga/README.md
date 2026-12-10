@@ -98,3 +98,8 @@ make bitstream
 ```
 
 See `u220-100t/README.md` for the project and output paths.
+
+## U200 FPGA project
+
+The `u200/` project uses the U200 board RTL with a B205-compatible top level.
+See [the U200 build instructions](u200/README.md).
