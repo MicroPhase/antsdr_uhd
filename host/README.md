@@ -1,9 +1,10 @@
 
-## AntSDR support on the `uhd_4.9` branch
+## AntSDR support with UHD 4.9
 
-This branch keeps the Ettus UHD 4.9 host tree as the baseline and adds the
-AntSDR backend behind the `ENABLE_ANT` CMake option. The ANT backend supports
-the existing AntSDR Ethernet discovery/control path for E200 and E316.
+The `master` and `uhd_4.9` branches use the Ettus UHD 4.9 host tree as the
+baseline and add the AntSDR backend behind the `ENABLE_ANT` CMake option.
+The ANT backend supports the existing AntSDR Ethernet discovery/control
+path for E200 and E316.
 The B200 backend follows the Ettus B-series profiles for the AntSDR USB
 boards: U220 and U220V2 use the B210 profile, while U200 uses the B205mini
 profile. This keeps the RX gain, ATR, FE swap, antenna mapping, and related

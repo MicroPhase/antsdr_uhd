@@ -1,6 +1,19 @@
 # ANTSDR UHD 
 This repo contains both the uhd host driver and firmware for microphase antsdr devices.
 
+## UHD 4.9
+
+`master` and `uhd_4.9` use the Ettus UHD 4.9 host baseline with AntSDR support.
+For the first AntSDR UHD 4.9 release, see [the release notes](RELEASE_NOTES.md).
+The previous UHD 4.1 release remains available under the `v1.0` tag.
+
+- [Host build and installation](host/README.md): E200, E316, U220/U220V2,
+  U200, and USRP B-series.
+- FPGA builds: [U220 200T](firmware/fpga/u220/README.md),
+  [U220 100T](firmware/fpga/u220-100t/README.md),
+  [U200](firmware/fpga/u200/README.md).
+- [U220 GPS, PPS, and 10 MHz examples](demo/u220_sync/README.md).
+
 The related host driver, FPGA rtl code, and Linux kernel in this GitHub repository are sourced from [Ettus Research](https://github.com/EttusResearch). MicroPhase has modified the code to adapt it to AntSDR devices.
 
 ## How can I obtain an AntSDR device?
@@ -23,7 +36,7 @@ The source code is the UHD driver developed by [Ettus](https://github.com/EttusR
 ### ANTSDR-E316/ANTSDR-E200 for linux user
 - Step 1
 
-  Download the latest firmware v1.0/build_sdimg.zip file from our [github release](https://github.com/MicroPhase/antsdr_uhd/releases/tag/v1.0).
+  Obtain the SD-card firmware matching your board. The [v1.0 release](https://github.com/MicroPhase/antsdr_uhd/releases/tag/v1.0) contains legacy SD-card images; it is not the UHD 4.9 host release.
 
 - Step 2
 
